@@ -331,6 +331,8 @@ bool KeyboardTranslatorReader::parseAsCommand(const QString& text,KeyboardTransl
         command = KeyboardTranslator::ScrollUpToTopCommand;
     else if ( text.compare(QLatin1String("scrolldowntobottom"),Qt::CaseInsensitive) == 0)
         command = KeyboardTranslator::ScrollDownToBottomCommand;
+    else if ( text.compare(QLatin1String("clearscreen"),Qt::CaseInsensitive) == 0)
+        command = KeyboardTranslator::ClearScreen;
     else
         return false;
 

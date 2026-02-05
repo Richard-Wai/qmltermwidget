@@ -1120,6 +1120,9 @@ void Vt102Emulation::sendKeyEvent(QKeyEvent* origEvent, bool fromPaste)
         {
             if (entry.command() & KeyboardTranslator::EraseCommand) {
                 textToSend += eraseChar();
+            } else if (entry.command() & KeyboardTranslator::ClearScreen) {
+              if (_currentScreen) _currentScreen->clear();
+              bufferedUpdate();
             } else {
                 Q_EMIT handleCommandFromKeyboard(entry.command());
             }

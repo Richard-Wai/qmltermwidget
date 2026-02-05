@@ -116,7 +116,9 @@ public:
         /** Scroll the terminal display down to the end of history */
         ScrollDownToBottomCommand = 128,
         /** Echos the operating system specific erase character. */
-        EraseCommand = 256
+        EraseCommand = 256,
+        /** Command to clear the terminal screen. */
+        ClearScreen = 512
     };
     Q_DECLARE_FLAGS(Commands,Command)
 
