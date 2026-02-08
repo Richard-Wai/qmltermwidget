@@ -159,6 +159,7 @@ public slots:
     void sendKey(int rep, int key, int mod) const;
 
     void clearScreen();
+    void resetTerminal();
 
     // Search history
     void search(const QString &regexp, int startLine = 0, int startColumn = 0, bool forwards = true );

@@ -21,7 +21,10 @@
 */
 
 // Own
+#include "Screen.h"
+#include "ksession.h"
 #include "TerminalDisplay.h"
+
 
 // C++
 #include <cmath>
@@ -3410,6 +3413,14 @@ void TerminalDisplay::bell(const QString& message)
 void TerminalDisplay::selectionChanged()
 {
     emit copyAvailable(_screenWindow->selectedText(false).isEmpty() == false);
+}
+
+void TerminalDisplay::clearScreen()
+{
+  if (!_screenWindow || !_screenWindow->screen()) return;
+  _screenWindow->screen()->reset(true);
+
+  if (m_session) m_session->resetTerminal();
 }
 
 void TerminalDisplay::swapColorTable()

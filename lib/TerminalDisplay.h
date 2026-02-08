@@ -604,6 +604,11 @@ public slots:
 
     void selectionChanged();
 
+    /**
+     * Clears the screen and any history
+     */
+    void clearScreen();
+
     // QMLTermWidget
     void setColorScheme(const QString &name);
     QString colorScheme() const;
